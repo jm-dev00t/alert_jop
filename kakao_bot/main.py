@@ -9,8 +9,8 @@ import time
 # ──────────────────────────────────────────
 # 1. Telegram 봇 설정
 # ──────────────────────────────────────────
-TELEGRAM_BOT_TOKEN = "8322326360:AAFoRzPYE0USsfHThkB3oRLCXXjMzn1RE7o"
-TELEGRAM_CHAT_ID = "8659507057"
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "8322326360:AAFoRzPYE0USsfHThkB3oRLCXXjMzn1RE7o")
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "8659507057")
 
 def send_telegram_message(text: str):
     """Telegram으로 메시지 전송"""
