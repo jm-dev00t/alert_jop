@@ -6,18 +6,19 @@ on:
     - cron: '0 0 * * *'
     # 한국 시간 오후 2시 (UTC 5시)
     - cron: '0 5 * * *'
+  workflow_dispatch:
 
 jobs:
   check-alerts:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.9'
+          python-version: '3.11'
 
       - name: Install dependencies
         run: |
@@ -31,10 +32,3 @@ jobs:
         run: |
           cd kakao_bot
           python main.py
-
-      - name: Upload seen posts
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: seen_posts
-          path: kakao_bot/seen_posts.json
