@@ -4,8 +4,7 @@ on:
   schedule:
     # 한국 시간 오전 9시 (UTC 0시)
     - cron: '0 0 * * *'
-    # 한국 시간 오후 2시 (UTC 5시)
-    - cron: '0 5 * * *'
+
   workflow_dispatch:
 
 jobs:
